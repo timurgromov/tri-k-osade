@@ -10,8 +10,10 @@
   <title>Демоны Эльнарии</title>
   <script>
     const entryParams = new URLSearchParams(location.search);
-    const playerBuild = 'production' === 'yandex';
-    if (!playerBuild && (entryParams.has('editor') || entryParams.has('editor-preview') ||
+    const yandexBuild = 'production' === 'yandex';
+    const playerBuild = yandexBuild || 'production' === 'pikabu';
+    const studio = 'production' === 'cabinet' && (!location.search || entryParams.has('studio'));
+    if (!playerBuild && 'production' !== 'public-web' && (studio || entryParams.has('editor') || entryParams.has('editor-preview') ||
         ('production' === 'birch-editor' && !entryParams.has('play')) ||
         ('false' === 'true' && (entryParams.has('preview-birch') || entryParams.has('review'))))) {
       document.documentElement.dataset.editorLoading = '';
@@ -19,16 +21,19 @@
       document.documentElement.dataset.gameStartup = '';
       if (playerBuild || (!entryParams.has('mission') && 'production' !== 'barracks-preview')) {
         document.documentElement.dataset.titleStartup = '';
-        if (playerBuild || entryParams.get('lang') === 'en') {
+        if (yandexBuild || (!playerBuild && entryParams.get('lang') === 'en')) {
           document.documentElement.dataset.titleArtPending = '';
         }
       }
     }
   </script>
   <style>#game-startup{display:none}[data-game-startup] main.siege{visibility:hidden}[data-title-startup] #intro{visibility:visible}[data-title-startup] #intro :is(button,a),[data-title-art-pending] #intro .title-stage{visibility:hidden}[data-game-startup]:not([data-title-startup]) #game-startup{z-index:10001;color:#f4e9d2;background:#191a20;place-items:center;font:700 18px/1.5 Georgia,serif;display:grid;position:fixed;inset:0}.game-startup-dots{vertical-align:bottom;width:3ch;animation:1.2s steps(4,end) infinite game-startup-dots;display:inline-block;overflow:hidden}@keyframes game-startup-dots{0%{width:0}to{width:3ch}}#editor-startup,[data-editor-loading] #intro{display:none}[data-editor-loading] #editor-startup{z-index:10000;color:#f4e9d2;text-align:center;background:#202d1d;place-items:center;margin:0;padding:16px;font:600 16px/1.5 system-ui,sans-serif;display:grid;position:fixed;inset:0}</style>
-  <meta name="siege-source-revision" content="3ac2738dc1f4386c">
-  <script type="module" crossorigin src="./assets/index-DrnFb112.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B1hsQolu.css">
+  <meta name="siege-source-revision" content="9ffccf76ba6c9f40">
+  <script type="module" crossorigin src="./assets/index-DZ0t3fjJ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/game-language-KtUbwpYn.js">
+  <link rel="modulepreload" crossorigin href="./assets/missions-B6Xu3YXN.js">
+  <link rel="modulepreload" crossorigin href="./assets/garrison-roster-BqYT-nLl.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CPBZCgJG.css">
 </head>
 <body>
   <p id="game-startup" role="status"><span>Загрузка<span class="game-startup-dots" aria-hidden="true">...</span></span></p>
@@ -229,16 +234,25 @@
     <section class="title-screen" id="intro" aria-labelledby="game-title">
       <h1 class="sr-only" id="game-title">Демоны Эльнарии</h1>
       <a id="title-language" class="title-language" hidden></a>
-      <a class="audio-credits" href="./audio-credits.txt" target="_blank" rel="noopener">Авторы звука</a>
-      <button type="button" id="title-sound" class="lookout-button sound-toggle menu-sound" aria-label="Звук заставки" aria-pressed="true" title="Выключить звук"><span class="speaker" aria-hidden="true"></span></button>
+      <button type="button" id="audio-credits-open" class="audio-credits" aria-haspopup="dialog">Авторы звука</button>
       <div class="title-viewport">
         <div class="title-stage">
+          <button type="button" id="title-sound" class="lookout-button sound-toggle menu-sound" aria-label="Звук заставки" aria-pressed="true" title="Выключить звук"><span class="speaker" aria-hidden="true"></span></button>
           <canvas class="title-paint" id="title-paint" aria-hidden="true"></canvas>
           <img id="title-lettering" class="title-lettering" alt="" hidden />
           <button type="button" id="start" class="title-start" disabled>Играть</button>
         </div>
       </div>
     </section>
+    <dialog id="audio-credits" class="audio-credits-dialog" aria-labelledby="audio-credits-title">
+      <h2 id="audio-credits-title">Авторы звука</h2>
+      <div class="audio-credits-content">
+        <p>«Orc Grunt 1» используется по лицензии CC BY 4.0. Исходный MP3 преобразован в монофонический WAV без обрезки.</p>
+        <p>Музыкальные записи используются по лицензии Pixabay Content License.</p>
+        <ul><li>«Orc Grunt 1» — qubodup (Iwan Gabovitch) <small>Freesound #738437</small></li><li>Slavic Epic Loop — Ebunny <small>Pixabay #368859</small></li><li>Slavic Forest Horror — Ritual Drums, Eerie Flutes &amp; Drones — SoundsByAmelia <small>Pixabay #422976</small></li><li>Slavic War Dance — Drums, Stomps &amp; War Pipes — SoundsByAmelia <small>Pixabay #422949</small></li><li>Spaekona — Viking Background Music — OB-LIX <small>Pixabay #109374</small></li><li>Beata — Dark Pagan / Norse Background Music — OB-LIX <small>Pixabay #129817</small></li><li>Blackwood Outpost — ONECinematicStudio <small>Pixabay #529093</small></li><li>Gothic Sacred Epic — Male Chant, Female Choir &amp; Bells — SoundsByAmelia <small>Pixabay #422978</small></li><li>Heilir æsir — Norse / Viking Background Music — OB-LIX <small>Pixabay #114582</small></li><li>Khutulun — Fantasy &amp; Battle Background Music — OB-LIX <small>Pixabay #115812</small></li><li>Award Ceremony — The_Mountain <small>Pixabay #131399</small></li><li>Shaman Jungle - Slavic Folk — BFCMUSIC <small>Pixabay #314926</small></li><li>Baba Yaga Ritual — Slavic Horror with Hurdy-Gurdy &amp; Choir — SoundsByAmelia <small>Pixabay #422979</small></li></ul>
+      </div>
+      <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+    </dialog>
   </main>
 </body>
 </html>
